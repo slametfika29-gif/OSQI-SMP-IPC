@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSQI Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        * { font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+        body { background: linear-gradient(135deg, #004D2C 0%, #006639 50%, #004D2C 100%); min-height: 100vh; margin: 0; }
+        .card { background: white; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,77,44,0.2); }
+        .btn { background: linear-gradient(145deg, #006639, #004D2C); color: white; border: none; padding: 12px 24px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+        .input { width: 100%; padding: 14px; border: 2px solid #E0E0E0; border-radius: 10px; font-size: 15px; }
+        .input:focus { outline: none; border-color: #006639; }
+        .page { display: none; }
+        .page.active { display: block; }
+        @media (max-width: 768px) { .grid-cols-2 { grid-template-columns: 1fr !important; } }
+    </style>
+</head>
+<body>
+    <div id="loginPage" class="min-h-screen flex items-center justify-center p-4">
+        <div class="card p-6 w-full max-w-md">
+            <div class="text-center mb-6">
+                <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-green-700 to-green-900 flex items-center justify-center">
+                    <span class="text-white text-3xl font-bold">OSQI</span>
+                </div>
+                <h1 class="text-xl font-bold text-[#004D2C]">OSQI Management System</h1>
+                <p class="text-gray-500 mt-1 text-sm">Organisasi Santri Al-Qur'an Insan Pratama Cendikia</p>
+            </div>
+            <div id="loginError" class="hidden mb-4 p-3 bg-red-50 text-red-600 rounded-lg text-sm">
+                <i class="fa fa-exclamation-circle mr-2"></i>Username atau Password salah!
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2"><i class="fa fa-user mr-2 text-[#006639]"></i>Username</label>
+                    <input type="text" id="username" class="input" placeholder="Masukkan username">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2"><i class="fa fa-lock mr-2 text-[#006639]"></i>Password</label>
+                    <input type="password" id="password" class="input" placeholder="Masukkan password">
+                </div>
+                <button onclick="login()" class="btn w-full mt-2"><i class="fa fa-sign-in mr-2"></i>Masuk ke Sistem</button>
+            </div>
+            <div class="mt-4 p-3 bg-gray-50 rounded-lg text-xs text-gray-500 text-center">
+                <strong>Akun:</strong><br>Admin: admin / admin123<br>Anggota: ketua / 123456
+            </div>
+        </div>
+    </div>
+
+    <div id="mainApp" class="hidden min-h-screen p-6">
+        <div class="card p-6">
+            <h1 class="text-2xl font-bold text-[#004D2C] mb-4">Selamat Datang di OSQI!</h1>
+            <p class="text-gray-600 mb-4">Sistem ini sekarang sudah bisa dibuka secara ONLINE dari HP maupun Laptop!</p>
+            <button onclick="logout()" class="btn bg-red-600">Keluar</button>
+        </div>
+    </div>
+
+    <script>
+        function login() {
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value.trim();
+            if ((user === 'admin' && pass === 'admin123') || (user === 'ketua' && pass === '123456')) {
+                document.getElementById('loginPage').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+                document.getElementById('mainApp').classList.add('active');
+            } else {
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        }
+        function logout() {
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('loginError').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
